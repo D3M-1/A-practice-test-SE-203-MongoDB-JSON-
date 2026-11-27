@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SE 203 Quiz 1 - Prof. Ashraf Shaheen</title>
+    <style>
+        :root {
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --header-bg: #0f172a;
+            --header-text: #ffffff;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #cbd5e1;
+            --option-bg: #f8fafc;
+            --option-hover: #eff6ff;
+            --correct-bg: #dcfce7;
+            --correct-border: #16a34a;
+            --correct-text: #14532d;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #dc2626;
+            --wrong-text: #7f1d1d;
+            --rationale-bg: #f0f9ff;
+            --rationale-border: #0284c7;
+            --code-bg: #e2e8f0;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --header-bg: #020617;
+            --header-text: #f8fafc;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --border-color: #334155;
+            --option-bg: #0f172a;
+            --option-hover: #1e293b;
+            --correct-bg: #064e3b;
+            --correct-border: #10b981;
+            --correct-text: #ecfdf5;
+            --wrong-bg: #7f1d1d;
+            --wrong-border: #f87171;
+            --wrong-text: #fef2f2;
+            --rationale-bg: #0c4a6e;
+            --rationale-border: #38bdf8;
+            --code-bg: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--header-bg), #1e3a8a);
+            color: var(--header-text);
+            padding: 28px 24px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        header h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #93c5fd;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-card);
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--option-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--option-hover);
+        }
+
+        .btn-audio {
+            background-color: #0ea5e9;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-audio:hover {
+            background-color: #0284c7;
+        }
+
+        .btn-audio:active {
+            transform: scale(0.97);
+        }
+
+        .btn-audio.speaking {
+            background-color: #16a34a;
+        }
+
+        .score-badge {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--accent);
+            padding: 6px 14px;
+            background: var(--option-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Question Card */
+        .question-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .q-number {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        /* Strict Directional Text */
+        .en-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        .en-text {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            flex: 1;
+        }
+
+        .ar-text {
+            direction: rtl;
+            text-align: right;
+            unicode-bidi: isolate;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        /* Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            background-color: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            direction: ltr;
+            text-align: left;
+            user-select: none;
+        }
+
+        .option-item:hover {
+            background-color: var(--option-hover);
+            border-color: var(--accent);
+        }
+
+        .option-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option-code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            direction: ltr;
+            text-align: left;
+            color: var(--text-main);
+            flex: 1;
+        }
+
+        .option-badge {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            direction: rtl;
+            flex-shrink: 0;
+        }
+
+        .option-item.correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+        }
+
+        .option-item.correct .option-code {
+            color: var(--correct-text) !important;
+        }
+
+        .option-item.wrong {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+        }
+
+        .option-item.wrong .option-code {
+            color: var(--wrong-text) !important;
+        }
+
+        /* Rationale */
+        .rationale-box {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            background-color: var(--rationale-bg);
+            border-right: 5px solid var(--rationale-border);
+            border-radius: 8px;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .rationale-box.show {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .status-banner {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .status-banner.is-correct {
+            background-color: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid var(--correct-border);
+        }
+
+        .status-banner.is-wrong {
+            background-color: var(--wrong-bg);
+            color: var(--wrong-text);
+            border: 1px solid var(--wrong-border);
+        }
+
+        .rationale-body {
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        code.inline-code {
+            direction: ltr;
+            unicode-bidi: embed;
+            display: inline-block;
+            background-color: var(--code-bg);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.92em;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                padding: 0;
+            }
+            .toolbar, .btn-audio {
+                display: none !important;
+            }
+            header {
+                background: #0f172a !important;
+                color: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .question-card {
+                break-inside: avoid;
+                border: 1px solid #94a3b8;
+                box-shadow: none;
+                background: #fff !important;
+            }
+            .rationale-box.show {
+                display: block !important;
+                border: 1px solid #0284c7;
+                background: #f0f9ff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .option-item.correct {
+                background: #dcfce7 !important;
+                border-color: #16a34a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>اختبار تجريبي للدكتور أشرف شاهين</h1>
+        <h2>مادة SE 203 (MongoDB &amp; JSON)</h2>
+        <p>ماجستير هندسة البرمجيات — الفرقة الأولى</p>
+    </header>
+
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <button class="btn btn-primary" onclick="showAllAnswers()">إظهار جميع الإجابات والأسباب</button>
+            <button class="btn btn-secondary" onclick="resetQuiz()">إعادة ضبط الاختبار</button>
+            <button class="btn btn-secondary" onclick="toggleTheme()">تبديل المظهر (ليلي / نهاري)</button>
+            <button class="btn btn-secondary" onclick="window.print()">طباعة / حفظ PDF</button>
+        </div>
+        <div class="score-badge" id="scoreDisplay">النتيجة: 0 / 10</div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <footer>
+        اختبار تجريبي — SE 203_Quiz1_Training — ماجستير هندسة البرمجيات | جامعة القاهرة
+    </footer>
+</div>
+
+<script>
+    const questions = [
+        {
+            id: 1,
+            en: "Which of the following represents the filter for dno == 14?",
+            speechText: "Which of the following represents the filter for dno equals 14?",
+            ar: "أي مما يلي يمثل الفلتر الخاص بشرط أن قيمة الحقل dno تساوي 14؟",
+            options: [
+                '{"dno": {$eq: 14}}',
+                '{"dno": {$ne: 14}}',
+                '{"dno": {$gt: 14}}',
+                '{"dno": {$lt: 14}}'
+            ],
+            correctIndex: 0,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">{"dno": {$eq: 14}}</code> لأن عامل المقارنة <code class="inline-code">$eq</code> (اختصار Equal) يُستخدم لمطابقة القيم التي تساوي القيمة المحددة تماماً، بينما <code class="inline-code">$ne</code> تعني لا يساوي، و<code class="inline-code">$gt</code> تعني أكبر من، و<code class="inline-code">$lt</code> تعني أصغر من.'
+        },
+        {
+            id: 2,
+            en: "What is the correct JSON boolean value?",
+            speechText: "What is the correct JSON boolean value?",
+            ar: "ما هي الصيغة الصحيحة للقيمة المنطقية (Boolean) في JSON؟",
+            options: [
+                '"true"',
+                'TRUE',
+                'true',
+                'Yes'
+            ],
+            correctIndex: 2,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">true</code> لأن معيار JSON يشترط كتابة القيم المنطقية بأحرف إنجليزية صغيرة (<code class="inline-code">true</code> أو <code class="inline-code">false</code>) وبدون علامات تنصيص (حيث إن وضعها بين علامتي تنصيص يحولها إلى نص String).'
+        },
+        {
+            id: 3,
+            en: "Which of the following is not a valid mongodb statement?",
+            speechText: "Which of the following is not a valid MongoDB statement?",
+            ar: "أي من عبارات MongoDB التالية غير صحيحة نحوياً؟",
+            options: [
+                'db.employee.updateMany({},{$unset:{"start_date":""}});',
+                'db.employee.updateMany({"_id":13},{$set:{join_date:new Date()}});',
+                'None of them',
+                'db.employee.updateMany({},{$set:{"start_date":new Date()}});'
+            ],
+            correctIndex: 2,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">None of them</code> (لا شيء مما سبق) لأن جميع العبارات الثلاث صحيحة تماماً في بيئة MongoDB؛ فاستخدام <code class="inline-code">$unset</code> لحذف حقل واستخدام <code class="inline-code">$set</code> لتعيين كائن التاريخ <code class="inline-code">new Date()</code> سواء بفلتر فارغ <code class="inline-code">{}</code> أو محدد كلها صيغ سليمة.'
+        },
+        {
+            id: 4,
+            en: "Which of the following is a valid JSON string? (in standard format)",
+            speechText: "Which of the following is a valid JSON string, in standard format?",
+            ar: "أي مما يلي يُعد نص JSON صحيحاً وفق الصيغة القياسية؟",
+            options: [
+                '{"name": "Ahmed"}',
+                'name: "Ahmed"',
+                '"name" = "Ahmed"',
+                "{'name': 'Ahmed'}"
+            ],
+            correctIndex: 0,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">{"name": "Ahmed"}</code> لأن صيغة JSON القياسية تتطلب إحاطة الكائن بأقواس معقوفة <code class="inline-code">{}</code>، ووضع كل من المفتاح والقيمة النصية داخل علامات تنصيص مزدوجة <code class="inline-code">""</code>، والفصل بينهما بنقطتين رأسيتين <code class="inline-code">:</code>.'
+        },
+        {
+            id: 5,
+            en: "Which of the following is not a valid mongodb statement?",
+            speechText: "Which of the following is not a valid MongoDB statement?",
+            ar: "أي من عبارات الاستعلام التالية في MongoDB غير صحيحة؟",
+            options: [
+                'db.employee.find( { $or:[{"dno": "8"},{"sex": "M"}]}, {"_id":0,"fname":1,"lname":1, "dno":1,"sex":1})',
+                'db.employee.find( {"dno":{$gte:4, $lte:6}}, {"_id":0,"fname":1,"lname":1, "dno":1})',
+                'db.employee.find( { $or:[{"dno":{$gte:7} },{"sex": "M"}] }, {"_id":0,"fname":1,"lname":1, "dno":1,"sex":1})',
+                'None of them'
+            ],
+            correctIndex: 3,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">None of them</code> (لا شيء مما سبق) لأن جميع أوامر <code class="inline-code">find()</code> المعروضة صحيحة نحوياً؛ سواء باستخدام معامل الربط <code class="inline-code">$or</code> مع مصفوفة شروط أو دمج <code class="inline-code">$gte</code> و<code class="inline-code">$lte</code> لنفس الحقل، متبوعة بكائن الإسقاط (Projection) الصحيح.'
+        },
+        {
+            id: 6,
+            en: 'What does {"dno": {$ne: 5}} mean?',
+            speechText: 'What does dno not equal to 5 filter mean?',
+            ar: 'ماذا يعني الفلتر {"dno": {$ne: 5}} في MongoDB؟',
+            options: [
+                'dno is not equal to 5',
+                'dno is less than 5',
+                'dno equals 5',
+                'dno is greater than 5'
+            ],
+            correctIndex: 0,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">dno is not equal to 5</code> لأن العامل <code class="inline-code">$ne</code> هو اختصار لعبارة (Not Equal) ويُستخدم لجلب المستندات التي لا تساوي قيمة الحقل فيها الرقم 5.'
+        },
+        {
+            id: 7,
+            en: "Which of the following is not a valid mongodb filter?",
+            speechText: "Which of the following is not a valid MongoDB filter?",
+            ar: "أي من فلاتر MongoDB التالية غير صحيح نحوياً؟",
+            options: [
+                '{ "dno": {$gte:14, $lte:16} }',
+                '{ $and: [ {"dno":14}, {salary:7.5} ] }',
+                'None of them',
+                '{$or: [{"dno":{$gte:14, $lte:16}}, {salary:7.5}] }'
+            ],
+            correctIndex: 2,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">None of them</code> (لا شيء مما سبق) لأن جميع الفلاتر الثلاثة مكتوبة بصيغة سليمة؛ حيث يسمح MongoDB بدمج شرطي النطاق (<code class="inline-code">$gte</code> و<code class="inline-code">$lte</code>) داخل نفس كائن الحقل، كما أن صيغة المصفوفات مع <code class="inline-code">$and</code> و<code class="inline-code">$or</code> صحيحة تماماً.'
+        },
+        {
+            id: 8,
+            en: "Which operator is used to match values greater than or equal to a number?",
+            speechText: "Which operator is used to match values greater than or equal to a number?",
+            ar: "ما هو العامل (Operator) المُستخدم لمطابقة القيم الأكبر من أو تساوي رقماً معيناً؟",
+            options: [
+                '$gt',
+                '$gte',
+                '$eq',
+                '$lte'
+            ],
+            correctIndex: 1,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">$gte</code> لأنه اختصار لعبارة (Greater Than or Equal)، بينما <code class="inline-code">$gt</code> تعني أكبر من فقط، و<code class="inline-code">$eq</code> تعني يساوي، و<code class="inline-code">$lte</code> تعني أصغر من أو يساوي.'
+        },
+        {
+            id: 9,
+            en: "Which of the following is not a valid mongodb statement?",
+            speechText: "Which of the following is not a valid MongoDB statement?",
+            ar: "أي من عبارات التحديث التالية في MongoDB غير صحيحة؟",
+            options: [
+                'db.employee.updateMany({$and:[{"_id":{$gte:4,$lte:6}},{dno:7}]},{$unset:{lname:""}});',
+                'db.employee.updateMany({$or:[{"_id":6},{dno:7}]},{$set:{lname:""}});',
+                'db.employee.updateMany({$or:[{"_id":{$gte:4,$lte:6}},{dno:7}]},{$set:{lname:""}});',
+                'None of them'
+            ],
+            correctIndex: 3,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">None of them</code> (لا شيء مما سبق) لأن جميع أوامر <code class="inline-code">updateMany</code> الثلاثة صحيحة نحوياً في MongoDB Shell، وتستخدم العوامل المنطقية وعوامل التحديث <code class="inline-code">$set</code> و<code class="inline-code">$unset</code> بشكل سليم.'
+        },
+        {
+            id: 10,
+            en: "JSON keys must be: (in standard format)",
+            speechText: "JSON keys must be, in standard format:",
+            ar: "يجب أن تكون المفاتيح (Keys) في JSON وفق الصيغة القياسية:",
+            options: [
+                'Strings enclosed in double quotes',
+                'Numbers',
+                'Enclosed in single quotes',
+                'Variables'
+            ],
+            correctIndex: 0,
+            rationale: 'الإجابة الصحيحة هي <code class="inline-code">Strings enclosed in double quotes</code> لأن معيار JSON الرسمي (RFC 8259) يُلزم بأن تكون أسماء المفاتيح نصوصاً محاطة بعلامات تنصيص مزدوجة <code class="inline-code">""</code> حصراً، ولا يقبل علامات التنصيص المفردة أو المفاتيح غير المحاطة بعلامات تنصيص.'
+        }
+    ];
+
+    const userAnswers = {};
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+
+        questions.forEach((q, qIdx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.id = `card-${qIdx}`;
+
+            const optionsHTML = q.options.map((opt, optIdx) => `
+                <label class="option-item" id="opt-${qIdx}-${optIdx}" onclick="handleOptionClick(${qIdx}, ${optIdx})">
+                    <input type="radio" name="q${qIdx}" id="radio-${qIdx}-${optIdx}" value="${optIdx}">
+                    <span class="option-code">${escapeHtml(opt)}</span>
+                    <span class="option-badge" id="badge-${qIdx}-${optIdx}"></span>
+                </label>
+            `).join('');
+
+            card.innerHTML = `
+                <div class="q-header">
+                    <span class="q-number">السؤال ${q.id} / ${questions.length}</span>
+                    <button type="button" class="btn-audio" id="audio-btn-${qIdx}" onclick="speakQuestion(${qIdx})" title="نطق السؤال بالإنجليزية بسرعة 0.65">
+                        🔊 استماع للسؤال (0.65x)
+                    </button>
+                </div>
+                <div class="en-row">
+                    <div class="en-text">${escapeHtml(q.en)}</div>
+                </div>
+                <div class="ar-text">${q.ar}</div>
+                <div class="options-list">
+                    ${optionsHTML}
+                </div>
+                <div class="rationale-box" id="rationale-${qIdx}">
+                    <div id="status-${qIdx}"></div>
+                    <div class="rationale-body">
+                        <p style="margin-bottom: 6px;"><strong>الاختيار الصحيح:</strong> <code class="inline-code">${escapeHtml(q.options[q.correctIndex])}</code></p>
+                        <p><strong>سبب الاختيار:</strong> ${q.rationale}</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function speakQuestion(qIdx) {
+        if (!('speechSynthesis' in window)) {
+            alert('المتصفح الحالي لا يدعم ميزة النطق الصوتي.');
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        document.querySelectorAll('.btn-audio').forEach(btn => btn.classList.remove('speaking'));
+
+        const q = questions[qIdx];
+        const utterance = new SpeechSynthesisUtterance(q.speechText || q.en);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.65; // سرعة 65% كما طلبت
+        utterance.pitch = 1.0;
+
+        const btn = document.getElementById(`audio-btn-${qIdx}`);
+        if (btn) btn.classList.add('speaking');
+
+        utterance.onend = () => {
+            if (btn) btn.classList.remove('speaking');
+        };
+        utterance.onerror = () => {
+            if (btn) btn.classList.remove('speaking');
+        };
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function handleOptionClick(qIdx, optIdx) {
+        userAnswers[qIdx] = optIdx;
+        const radio = document.getElementById(`radio-${qIdx}-${optIdx}`);
+        if (radio) radio.checked = true;
+
+        evaluateQuestion(qIdx, optIdx);
+    }
+
+    function evaluateQuestion(qIdx, selectedIdx) {
+        const q = questions[qIdx];
+        const isCorrect = (selectedIdx === q.correctIndex);
+
+        q.options.forEach((_, idx) => {
+            const optEl = document.getElementById(`opt-${qIdx}-${idx}`);
+            const badgeEl = document.getElementById(`badge-${qIdx}-${idx}`);
+            optEl.classList.remove('correct', 'wrong');
+            badgeEl.textContent = '';
+
+            if (idx === q.correctIndex) {
+                optEl.classList.add('correct');
+                badgeEl.textContent = '✔ إجابة صحيحة';
+                badgeEl.style.color = 'var(--correct-text)';
+            } else if (selectedIdx !== undefined && idx === selectedIdx && !isCorrect) {
+                optEl.classList.add('wrong');
+                badgeEl.textContent = '✖ اختيارك خاطئ';
+                badgeEl.style.color = 'var(--wrong-text)';
+            }
+        });
+
+        const statusEl = document.getElementById(`status-${qIdx}`);
+        if (selectedIdx === undefined) {
+            statusEl.innerHTML = `<div class="status-banner is-correct">الإجابة النموذجية والتفسير:</div>`;
+        } else if (isCorrect) {
+            statusEl.innerHTML = `<div class="status-banner is-correct">✔ أحسنت! إجابتك صحيحة</div>`;
+        } else {
+            statusEl.innerHTML = `<div class="status-banner is-wrong">✖ إجابتك غير صحيحة — راجع التفسير بالأسفل</div>`;
+        }
+
+        document.getElementById(`rationale-${qIdx}`).classList.add('show');
+        updateScore();
+    }
+
+    function showAllAnswers() {
+        questions.forEach((_, qIdx) => {
+            evaluateQuestion(qIdx, userAnswers[qIdx]);
+        });
+    }
+
+    function resetQuiz() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        for (const key in userAnswers) {
+            delete userAnswers[key];
+        }
+        renderQuiz();
+        updateScore();
+    }
+
+    function updateScore() {
+        let score = 0;
+        questions.forEach((q, qIdx) => {
+            if (userAnswers[qIdx] === q.correctIndex) {
+                score++;
+            }
+        });
+        document.getElementById('scoreDisplay').textContent = `النتيجة: ${score} / ${questions.length}`;
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        if (current === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    }
+
+    renderQuiz();
+</script>
+
+</body>
+</html>
